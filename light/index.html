@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Clutch Control With Confidence — Driving School | Nationwide UK</title>
+<meta name="description" content="DVSA-approved driving lessons across the UK. Auto & manual, dual-control cars, pre-booked early test dates and intensive courses. Message us on WhatsApp to get matched with an instructor." />
+<link rel="icon" type="image/png" href="../logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8f3;         /* page */
+  --surface:#ffffff;    /* cards */
+  --surface-2:#eef1ea;
+  --ink:#141a0f;        /* primary text */
+  --ink-soft:#39413a;
+  --mut:#6a7165;        /* muted */
+  --mut-2:#9aa295;
+  --line:rgba(20,30,10,.10);
+  --line-strong:rgba(20,30,10,.20);
+  --lime:#7ed338;       /* bright fill */
+  --green:#57ab24;      /* accent / border */
+  --green-deep:#2f7d14; /* green text (legible on white) */
+  --green-ink:#0e1f06;  /* text on lime */
+  --white:#ffffff;
+  --wa:#22c65d;
+  --shad:0 12px 34px -18px rgba(20,50,10,.30);
+  --shad-lg:0 24px 60px -24px rgba(20,50,10,.30);
+  --r:16px;--maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.dspl{font-family:"Saira",sans-serif;letter-spacing:-.01em;line-height:1.02}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.eyebrow{font-family:"Saira";font-weight:700;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--green-deep);display:inline-flex;align-items:center;gap:.55rem}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--green);display:inline-block}
+.muted{color:var(--mut)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font-family:"Saira";font-weight:700;font-size:1rem;letter-spacing:.01em;padding:.92rem 1.5rem;border-radius:12px;cursor:pointer;border:1px solid transparent;transition:transform .16s,box-shadow .16s,background .16s,border-color .16s;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--wa);color:#04210f;box-shadow:0 10px 26px -12px rgba(34,198,93,.75)}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(34,198,93,.85)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line-strong)}
+.btn-ghost:hover{border-color:var(--green);color:var(--green-deep)}
+.btn-green{background:var(--lime);color:var(--green-ink)}
+.btn-green:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(126,211,56,.9)}
+.btn-block{width:100%}.btn-sm{padding:.62rem 1rem;font-size:.9rem}
+
+header.nav{position:sticky;top:0;z-index:60;background:rgba(246,248,243,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:1.5rem;height:74px}
+.brand{display:flex;align-items:center;gap:.7rem;margin-right:auto}
+.brand img{height:46px;width:auto}
+.navlinks{display:flex;gap:1.6rem;align-items:center}
+.navlinks a{font-size:.92rem;font-weight:600;color:var(--mut);transition:color .15s}
+.navlinks a:hover{color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:.6rem}
+.burger{display:none;background:#fff;border:1px solid var(--line-strong);border-radius:10px;width:44px;height:44px;color:var(--ink);cursor:pointer}
+
+.hero{position:relative;padding:76px 0 64px;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-28%;right:-8%;width:60vw;height:60vw;max-width:720px;max-height:720px;background:radial-gradient(circle,rgba(126,211,56,.22),transparent 62%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative}
+.hero h1{font-size:clamp(2.7rem,6.4vw,4.9rem);font-weight:800;margin:1.1rem 0 0;color:var(--ink)}
+.hero h1 i{font-style:italic;color:var(--green-deep);font-weight:800}
+.hero p.lead{font-size:1.12rem;color:var(--ink-soft);max-width:33ch;margin:1.3rem 0 1.9rem}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.trust{display:flex;flex-wrap:wrap;gap:.5rem .55rem;margin-top:2rem}
+.chip{font-size:.8rem;font-weight:600;color:var(--ink-soft);background:#fff;border:1px solid var(--line);padding:.4rem .8rem;border-radius:999px;display:inline-flex;gap:.45rem;align-items:center;box-shadow:var(--shad)}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+
+.speedo{position:relative;display:grid;place-items:center}
+.speedo .logo-lg{width:min(78%,380px);filter:drop-shadow(0 20px 44px rgba(20,40,10,.22));position:relative;z-index:2}
+.speedo svg{position:absolute;width:118%;max-width:560px;z-index:1}
+.tick{stroke:rgba(20,30,10,.14);stroke-width:7;stroke-linecap:round}
+.tick.on{stroke:var(--green)}
+.needle{transform-origin:250px 250px;stroke:var(--green);stroke-width:5;stroke-linecap:round}
+
+section{position:relative}
+.pad{padding:84px 0}.pad-sm{padding:64px 0}
+.band{background:var(--surface-2);border-block:1px solid var(--line)}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3rem);font-weight:800;margin:.7rem 0 .5rem;color:var(--ink)}
+.sec-head p{color:var(--mut);font-size:1.05rem}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;transition:border-color .18s,transform .18s,box-shadow .18s;box-shadow:var(--shad)}
+.card:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:var(--shad-lg)}
+.card .ic{width:52px;height:52px;border-radius:13px;background:linear-gradient(140deg,var(--lime),var(--green));display:grid;place-items:center;margin-bottom:18px}
+.card .ic svg{width:26px;height:26px;color:var(--green-ink)}
+.card h3{font-size:1.32rem;font-weight:700;margin-bottom:.5rem;color:var(--ink)}
+.card p{color:var(--mut);font-size:.98rem}
+.card .big{font-family:"Saira";font-weight:800;font-size:2.1rem;color:var(--green-deep);line-height:1;margin-bottom:.3rem}
+
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 20px}
+.svc li{list-style:none;display:flex;gap:.85rem;align-items:flex-start;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shad)}
+.svc li svg{width:22px;height:22px;color:var(--green);flex:none;margin-top:2px}
+.svc li b{font-family:"Saira";font-weight:700;font-size:1.02rem;display:block;color:var(--ink)}
+.svc li span{font-size:.88rem;color:var(--mut)}
+
+.grouptag{font-family:"Saira";font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;color:var(--green-deep);margin:34px 0 14px}
+.grouptag:first-child{margin-top:0}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;display:flex;flex-direction:column;position:relative;transition:border-color .18s,transform .18s,box-shadow .18s;box-shadow:var(--shad)}
+.plan:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:var(--shad-lg)}
+.plan.feat{border-color:var(--green);background:linear-gradient(180deg,#f4fce9,#fff);box-shadow:0 0 0 1px var(--green),0 22px 50px -24px rgba(87,171,36,.45)}
+.plan .flag{position:absolute;top:-11px;left:22px;background:var(--lime);color:var(--green-ink);font-family:"Saira";font-weight:800;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:.28rem .6rem;border-radius:6px}
+.plan .lessons{font-family:"Saira";font-weight:800;font-size:1.9rem;line-height:1;color:var(--ink)}
+.plan .lessons small{font-size:.9rem;font-weight:600;color:var(--mut);letter-spacing:0}
+.plan .ideal{color:var(--mut);font-size:.86rem;margin:.55rem 0 1rem;min-height:2.4em}
+.plan .price{font-family:"Saira";font-weight:800;font-size:2.5rem;color:var(--green-deep);line-height:1}
+.plan .price small{display:block;font-size:.72rem;color:var(--mut-2);font-weight:600;letter-spacing:.02em;margin-top:.4rem;line-height:1.35}
+.plan .btn{margin-top:auto}
+.rate-note{margin-top:26px;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;justify-content:space-between;background:#fff;border:1px dashed var(--green);border-radius:14px;padding:18px 22px;box-shadow:var(--shad)}
+.rate-note b{color:var(--green-deep)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;position:relative;box-shadow:var(--shad)}
+.step .n{counter-increment:s;font-family:"Saira";font-weight:800;font-size:2.4rem;color:var(--green-deep);line-height:1}
+.step .n::before{content:"0" counter(s)}
+.step h3{font-size:1.28rem;margin:.5rem 0 .4rem;font-weight:700;color:var(--ink)}
+.step p{color:var(--mut);font-size:.96rem}
+
+.cta-band{position:relative;overflow:hidden;background:linear-gradient(120deg,#1f3310,#14210a 72%);border:1px solid rgba(126,211,56,.35);border-radius:24px;padding:56px 44px;text-align:center}
+.cta-band::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(126,211,56,.28),transparent 55%);pointer-events:none}
+.cta-band h2{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:800;position:relative;color:#fff}
+.cta-band p{color:#d7e6c8;max-width:52ch;margin:1rem auto 2rem;position:relative}
+.cta-band .btn{position:relative}
+.cta-band .hours-mini a{color:var(--lime)}
+.hours-mini{margin-top:1.4rem;font-size:.86rem;color:#b9c7ab;position:relative}
+
+footer{background:var(--surface-2);border-top:1px solid var(--line);padding:60px 0 30px;margin-top:8px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.foot-brand img{height:54px;margin-bottom:14px}
+.foot-brand p{color:var(--mut);font-size:.92rem;max-width:34ch}
+.foot h4{font-family:"Saira";font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-2);margin-bottom:16px}
+.foot a,.foot li{color:var(--ink-soft);font-size:.95rem;display:block;margin-bottom:.6rem;list-style:none}
+.foot a:hover{color:var(--green-deep)}
+.foot .row{display:flex;gap:.6rem;align-items:center}
+.foot .row svg{width:18px;height:18px;color:var(--green);flex:none}
+.legal{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mut-2);font-size:.82rem}
+
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:70;display:inline-flex;align-items:center;gap:.6rem;background:var(--wa);color:#04210f;font-family:"Saira";font-weight:700;padding:.85rem 1.15rem;border-radius:999px;box-shadow:0 14px 30px -10px rgba(34,198,93,.7);transition:transform .18s}
+.wa-float:hover{transform:scale(1.05)}
+.wa-float svg{width:24px;height:24px}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:30px}.speedo{order:-1}.cards,.svc,.steps{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr 1fr}.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){
+.navlinks{position:fixed;inset:74px 0 auto 0;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:18px 22px;gap:1rem;display:none}
+.navlinks.open{display:flex}.navlinks a{font-size:1.05rem;color:var(--ink)}
+.nav-cta .btn-ghost{display:none}.burger{display:grid;place-items:center}
+.cards,.svc,.steps,.plans,.foot-grid{grid-template-columns:1fr}.plan.feat{order:-1}
+.hero{padding:44px 0 40px}.pad{padding:60px 0}.cta-band{padding:40px 24px}.wa-float span{display:none}.wa-float{padding:.9rem}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- =================== NAV =================== -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Clutch Control With Confidence home">
+      <img src="../logo.png" alt="Clutch Control With Confidence logo" />
+    </a>
+    <nav class="navlinks" id="menu">
+      <a href="#why">Why us</a>
+      <a href="#services">Lessons</a>
+      <a href="#courses">Courses &amp; prices</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-wa btn-sm" href="#" data-wa>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01C17.19 3.03 14.7 2 12.04 2zm0 1.67c2.2 0 4.28.86 5.84 2.42a8.2 8.2 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 9.87c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14 0-.31-.01-.47-.01-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- =================== HERO =================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">DVSA-approved · Nationwide UK</span>
+      <h1>Learn to drive.<br><i>Pass with confidence.</i></h1>
+      <p class="lead">Auto &amp; manual lessons with experienced DVSA instructors, dual-control cars under two years old, and pre-booked early test dates. One message and we match you.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="#" data-wa>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01C17.19 3.03 14.7 2 12.04 2zm0 1.67c2.2 0 4.28.86 5.84 2.42a8.2 8.2 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 9.87c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14 0-.31-.01-.47-.01-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#courses">See courses &amp; prices</a>
+      </div>
+      <div class="trust">
+        <span class="chip">DVSA-approved instructors</span>
+        <span class="chip">Auto &amp; manual</span>
+        <span class="chip">Dual-control cars</span>
+        <span class="chip">Early test dates</span>
+        <span class="chip">Intensive courses</span>
+      </div>
+    </div>
+
+    <!-- speedometer signature -->
+    <div class="speedo">
+      <svg viewBox="0 0 500 360" aria-hidden="true">
+        <g id="ticks"></g>
+        <line class="needle" id="needle" x1="250" y1="250" x2="250" y2="90"/>
+        <circle cx="250" cy="250" r="10" fill="var(--green)"/>
+      </svg>
+      <img class="logo-lg" src="../logo.png" alt="Clutch Control With Confidence — driving school" />
+    </div>
+  </div>
+</section>
+
+<!-- =================== WHY =================== -->
+<section class="pad band" id="why">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Why learners choose us</span>
+      <h2>Everything set up for the pass.</h2>
+      <p>Modern cars, real DVSA instructors, and test dates already booked — so all you focus on is driving.</p>
+    </div>
+    <div class="cards">
+      <div class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3v-4l2-5h11l3 5h1a1 1 0 0 1 1 1v3h-2"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></div>
+        <h3>Auto &amp; manual</h3>
+        <p>Every car is dual-controlled and under two years old, so you learn in a vehicle that's safe, current and easy to handle.</p>
+      </div>
+      <div class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-9-9"/></svg></div>
+        <h3>Pre-booked tests</h3>
+        <p>We hold practical test slots at most test centres and include one with your course — including hard-to-find early dates.</p>
+      </div>
+      <div class="card rv">
+        <div class="big">£30 → £24</div>
+        <h3>Great hourly rates</h3>
+        <p>Standard rate is £30 an hour and it drops the longer your course — down to £24 an hour on 30+ lessons.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SERVICES =================== -->
+<section class="pad" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Lessons &amp; courses</span>
+      <h2>Whatever stage you're at.</h2>
+      <p>From your first-ever lesson to a quick licence swap, there's a route that fits.</p>
+    </div>
+    <ul class="svc">
+      <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg><div><b>Beginner courses</b><span>Start from zero with a structured plan.</span></div></li>
+      <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg><div><b>Experienced driver courses</b><span>Sharpen up and get test-ready fast.</span></div></li>
+      <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg><div><b>Manual → auto conversion</b><span>Switch gearbox with a tailored course.</span></div></li>
+      <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg><div><b>Intensive courses</b><span>Complete in weeks, not months.</span></div></li>
+      <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><div><b>International drivers</b><span>Tailored courses to UK standards.</span></div></li>
+      <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15l2 2 4-4"/></svg><div><b>Early test dates</b><span>Pre-booked slots at most test centres.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =================== COURSES / PRICING =================== -->
+<section class="pad band" id="courses">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Course packages</span>
+      <h2>Pick your course. We match the instructor.</h2>
+      <p>Every package includes a pre-booked practical test after completion — auto or manual. Not sure which fits? Message us and we'll advise.</p>
+    </div>
+
+    <div class="grouptag rv">Experienced &amp; international drivers</div>
+    <div class="plans">
+      <div class="plan rv">
+        <div class="lessons">10 <small>lessons</small></div>
+        <div class="ideal">Ideal for experienced &amp; international drivers</div>
+        <div class="price">£330<small>Incl. pre-booked practical test</small></div>
+        <a class="btn btn-green btn-block btn-sm" href="#" data-wa data-course="10-lesson (£330)" style="margin-top:16px">Enquire on WhatsApp</a>
+      </div>
+      <div class="plan rv">
+        <div class="lessons">15 <small>lessons</small></div>
+        <div class="ideal">Experienced &amp; international drivers, a little more practice</div>
+        <div class="price">£450<small>Incl. pre-booked practical test</small></div>
+        <a class="btn btn-green btn-block btn-sm" href="#" data-wa data-course="15-lesson (£450)" style="margin-top:16px">Enquire on WhatsApp</a>
+      </div>
+      <div class="plan rv">
+        <div class="lessons">20 <small>lessons</small></div>
+        <div class="ideal">Ideal for intermediate drivers</div>
+        <div class="price">£590<small>Incl. pre-booked practical test</small></div>
+        <a class="btn btn-green btn-block btn-sm" href="#" data-wa data-course="20-lesson (£590)" style="margin-top:16px">Enquire on WhatsApp</a>
+      </div>
+      <div class="plan rv">
+        <div class="lessons">25 <small>lessons</small></div>
+        <div class="ideal">Intermediate drivers building confidence</div>
+        <div class="price">£700<small>Incl. pre-booked practical test</small></div>
+        <a class="btn btn-green btn-block btn-sm" href="#" data-wa data-course="25-lesson (£700)" style="margin-top:16px">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="grouptag rv">Beginners</div>
+    <div class="plans">
+      <div class="plan feat rv">
+        <span class="flag">Most popular</span>
+        <div class="lessons">30 <small>lessons</small></div>
+        <div class="ideal">Ideal for beginners — the full learn-from-scratch course</div>
+        <div class="price">£850<small>Incl. pre-booked practical test · £24/hr effective</small></div>
+        <a class="btn btn-wa btn-block btn-sm" href="#" data-wa data-course="30-lesson (£850)" style="margin-top:16px">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01C17.19 3.03 14.7 2 12.04 2zm0 1.67c2.2 0 4.28.86 5.84 2.42a8.2 8.2 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 9.87c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14 0-.31-.01-.47-.01-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+          Enquire now
+        </a>
+      </div>
+      <div class="plan rv">
+        <div class="lessons">35 <small>lessons</small></div>
+        <div class="ideal">Beginners wanting extra time behind the wheel</div>
+        <div class="price">£999<small>Incl. pre-booked practical test</small></div>
+        <a class="btn btn-green btn-block btn-sm" href="#" data-wa data-course="35-lesson (£999)" style="margin-top:16px">Enquire on WhatsApp</a>
+      </div>
+      <div class="plan rv">
+        <div class="lessons">40 <small>lessons</small></div>
+        <div class="ideal">Beginners who want to be fully test-confident</div>
+        <div class="price">£1150<small>Incl. pre-booked practical test</small></div>
+        <a class="btn btn-green btn-block btn-sm" href="#" data-wa data-course="40-lesson (£1150)" style="margin-top:16px">Enquire on WhatsApp</a>
+      </div>
+      <div class="plan rv">
+        <div class="lessons">45 <small>lessons</small></div>
+        <div class="ideal">The most thorough beginner course we offer</div>
+        <div class="price">£1250<small>Incl. pre-booked practical test</small></div>
+        <a class="btn btn-green btn-block btn-sm" href="#" data-wa data-course="45-lesson (£1250)" style="margin-top:16px">Enquire on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="rate-note rv">
+      <div><b>Rates drop the longer you learn.</b> <span class="muted">£30/hour standard, down to £24/hour on 30+ lesson courses.</span></div>
+      <a class="btn btn-wa btn-sm" href="#" data-wa>Ask about a custom plan</a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== HOW IT WORKS =================== -->
+<section class="pad" id="how">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Three steps to booked</span>
+      <h2>Message us. Get matched. Pass.</h2>
+      <p>No forms, no waiting on hold. Everything happens in one WhatsApp chat.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="n"></div><h3>Message us</h3><p>Tap WhatsApp, tell us your area, auto or manual, and roughly where you're at.</p></div>
+      <div class="step rv"><div class="n"></div><h3>Get matched</h3><p>We pair you with a DVSA-approved instructor near you and confirm a course and test date.</p></div>
+      <div class="step rv"><div class="n"></div><h3>Start &amp; pass</h3><p>Get behind the wheel, build real clutch control, and go into your test ready.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== BIG CTA =================== -->
+<section class="pad-sm" id="contact">
+  <div class="wrap">
+    <div class="cta-band rv">
+      <h2>Ready to get started?</h2>
+      <p>Message us on WhatsApp and we'll match you with an instructor, sort your course and lock in a test date. Nationwide across the UK.</p>
+      <a class="btn btn-wa" href="#" data-wa style="font-size:1.1rem;padding:1.05rem 1.8rem">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01C17.19 3.03 14.7 2 12.04 2zm0 1.67c2.2 0 4.28.86 5.84 2.42a8.2 8.2 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 9.87c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14 0-.31-.01-.47-.01-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+        Chat on WhatsApp
+      </a>
+      <div class="hours-mini">Office hours 8:30am–6pm, Mon–Fri · Or email <a href="mailto:sales@ccwcdrivingservices.com" style="color:var(--green)">sales@ccwcdrivingservices.com</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FOOTER =================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="../logo.png" alt="Clutch Control With Confidence" />
+        <p>DVSA-approved driving lessons, courses and pre-booked tests — auto &amp; manual, nationwide across the UK.</p>
+      </div>
+      <div class="foot">
+        <h4>Explore</h4>
+        <a href="#why">Why us</a>
+        <a href="#services">Lessons</a>
+        <a href="#courses">Courses &amp; prices</a>
+        <a href="#how">How it works</a>
+      </div>
+      <div class="foot">
+        <h4>Get in touch</h4>
+        <a href="#" data-wa class="row"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01C17.19 3.03 14.7 2 12.04 2zm0 1.67c2.2 0 4.28.86 5.84 2.42a8.2 8.2 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 9.87c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14 0-.31-.01-.47-.01-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg> WhatsApp us 24/7</a>
+        <a href="mailto:sales@ccwcdrivingservices.com" class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> sales@ccwcdrivingservices.com</a>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span class="muted">8:30am–6pm · Mon–Fri</span></div>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="yr"></span> Clutch Control With Confidence — Driving School</span>
+      <span>DVSA-approved instructors · Nationwide UK</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="#" data-wa aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01C17.19 3.03 14.7 2 12.04 2zm0 1.67c2.2 0 4.28.86 5.84 2.42a8.2 8.2 0 0 1 2.42 5.83c0 4.54-3.7 8.24-8.25 8.24-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 9.87c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14 0-.31-.01-.47-.01-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.25 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script>
+/* ---- CONFIG: swap these two lines only ---- */
+var WHATSAPP_NUMBER = "447376538478";            // <-- your WhatsApp number, intl format, no + or spaces
+var DEFAULT_MSG = "Hi Clutch Control, I'd like to book driving lessons.";
+/* ------------------------------------------- */
+
+document.querySelectorAll('[data-wa]').forEach(function(el){
+  el.addEventListener('click',function(e){
+    e.preventDefault();
+    var course = el.getAttribute('data-course');
+    var msg = course ? "Hi Clutch Control, I'm interested in the "+course+" course." : DEFAULT_MSG;
+    window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
+  });
+});
+
+/* mobile menu */
+var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',function(){
+  var open=menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded',open);
+});
+menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');});});
+
+/* year */
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* speedometer ticks + sweep */
+(function(){
+  var g=document.getElementById('ticks');if(!g)return;
+  var cx=250,cy=250,N=11,start=200,end=340; // degrees across the arc
+  for(var i=0;i<N;i++){
+    var t=i/(N-1), ang=(start+(end-start)*t)*Math.PI/180;
+    var r1=150,r2=178;
+    var x1=cx+r1*Math.cos(ang),y1=cy+r1*Math.sin(ang);
+    var x2=cx+r2*Math.cos(ang),y2=cy+r2*Math.sin(ang);
+    var ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+    ln.setAttribute('x1',x1);ln.setAttribute('y1',y1);
+    ln.setAttribute('x2',x2);ln.setAttribute('y2',y2);
+    ln.setAttribute('class','tick');ln.dataset.i=i;
+    g.appendChild(ln);
+  }
+  var needle=document.getElementById('needle');
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function angFor(t){return (start+(end-start)*t);}
+  function setNeedle(deg){
+    var a=(deg-270)*Math.PI/180, len=150;
+    needle.setAttribute('x2',250+len*Math.cos(a));
+    needle.setAttribute('y2',250+len*Math.sin(a));
+  }
+  if(reduce){ // static, filled
+    document.querySelectorAll('.tick').forEach(function(t){t.classList.add('on');});
+    setNeedle(angFor(1));return;
+  }
+  var ticks=[].slice.call(document.querySelectorAll('.tick'));
+  var startT=null,DUR=1400;
+  function frame(ts){
+    if(!startT)startT=ts;
+    var p=Math.min((ts-startT)/DUR,1);
+    var e=1-Math.pow(1-p,3); // easeOutCubic
+    setNeedle(angFor(e));
+    var lit=Math.round(e*(ticks.length));
+    ticks.forEach(function(t,i){t.classList.toggle('on',i<lit);});
+    if(p<1)requestAnimationFrame(frame);
+  }
+  setNeedle(angFor(0));
+  setTimeout(function(){requestAnimationFrame(frame);},350);
+})();
+
+/* scroll reveal */
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});
+  },{threshold:.12});
+  els.forEach(function(e,i){e.style.transitionDelay=(i%3)*70+'ms';io.observe(e);});
+})();
+</script>
+</body>
+</html>
